@@ -1,0 +1,22 @@
+# VOQEA AI web on the shared server (86.106.181.114), installed at /opt/voqea.
+# It joins the existing `xray_edge` network under the alias `xray-web`, the name
+# the edge Caddy already forwards xray.86-106-181-114.sslip.io to, so the edge
+# configuration (owned by another project) needs no change or reload.
+name: voqea
+
+services:
+  web:
+    image: caddy:2
+    container_name: voqea-web
+    restart: unless-stopped
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./site:/srv:ro
+    networks:
+      edge:
+        aliases: [xray-web]
+
+networks:
+  edge:
+    name: xray_edge
+    external: true
