@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <!--
+    VOQEA AI mark.
+    Three connected observation points trace a "V":
+      - the left stroke is an observed trajectory (solid),
+      - the right stroke continues as a predicted trajectory (stepping samples),
+      - the hollow node is the forecast point not yet observed.
+    The faint arc is the field of spatial awareness around the network.
+    Editable: colours are flat fills/strokes, geometry on a 64-unit grid.
+  -->
+  <title>VOQEA AI</title>
+  <path d="M9.5 40.5a24 24 0 0 1 45 -17" stroke="#65DFBE" stroke-opacity=".28" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M14 16 L31.5 47" stroke="#F3F6FA" stroke-width="5.2" stroke-linecap="round"/>
+  <path d="M31.5 47 L39.2 33.4" stroke="#65DFBE" stroke-width="5.2" stroke-linecap="round"/>
+  <circle cx="43.4" cy="26" r="2.3" fill="#65DFBE" fill-opacity=".75"/>
+  <circle cx="46.6" cy="20.4" r="1.7" fill="#65DFBE" fill-opacity=".5"/>
+  <circle cx="14" cy="16" r="5.2" fill="#F3F6FA"/>
+  <circle cx="31.5" cy="47" r="5.6" fill="#65DFBE"/>
+  <circle cx="51" cy="12.6" r="4.6" stroke="#65DFBE" stroke-width="2.6"/>
+</svg>

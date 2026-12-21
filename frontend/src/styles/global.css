@@ -1,0 +1,238 @@
+@import 'tailwindcss';
+@import './tokens.css';
+
+/* Map Tailwind utilities onto the semantic tokens (switches with data-theme). */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-map: var(--map-bg);
+  --color-surface-1: var(--surface-1);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-surface-i: var(--surface-interactive);
+  --color-float: var(--surface-float);
+  --color-text-1: var(--text-1);
+  --color-text-2: var(--text-2);
+  --color-text-3: var(--text-3);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-dark: var(--accent-dark);
+  --color-accent-soft: var(--accent-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-critical: var(--critical);
+  --color-critical-soft: var(--critical-soft);
+  --color-sim: var(--sim);
+  --color-sim-soft: var(--sim-soft);
+  --color-line-1: var(--line-1);
+  --color-line-2: var(--line-2);
+  --color-line-3: var(--line-3);
+
+  --font-ui: var(--font-ui);
+  --font-display: var(--font-display);
+  --font-mono: var(--font-mono);
+
+  --radius-xs: var(--radius-xs);
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+  --radius-2xl: var(--radius-2xl);
+  --radius-3xl: var(--radius-3xl);
+  --radius-panel: var(--radius-panel);
+  --radius-card: var(--radius-card);
+  --radius-video: var(--radius-video);
+  --radius-modal: var(--radius-modal);
+  --radius-button: var(--radius-button);
+  --radius-input: var(--radius-input);
+
+  --shadow-1: var(--shadow-1);
+  --shadow-2: var(--shadow-2);
+  --shadow-3: var(--shadow-3);
+}
+
+/* Type scale (spec §03) */
+@utility type-display-xl {
+  font-family: var(--font-display);
+  font-size: 52px;
+  line-height: 1.05;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+@utility type-display {
+  font-family: var(--font-display);
+  font-size: 38px;
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+@utility type-page {
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+@utility type-section {
+  font-family: var(--font-display);
+  font-size: 19px;
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+}
+@utility type-card {
+  font-family: var(--font-ui);
+  font-size: 15.5px;
+  line-height: 1.3;
+  font-weight: 580;
+  letter-spacing: -0.006em;
+}
+@utility type-body {
+  font-family: var(--font-ui);
+  font-size: 14.5px;
+  line-height: 1.5;
+  font-weight: 420;
+}
+@utility type-support {
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  line-height: 1.45;
+  font-weight: 450;
+}
+@utility type-label {
+  font-family: var(--font-ui);
+  font-size: 11.5px;
+  line-height: 1.3;
+  font-weight: 560;
+  letter-spacing: 0.02em;
+}
+@utility type-mono {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.4;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Floating material for panels above the map */
+@utility material {
+  background: var(--surface-float);
+  -webkit-backdrop-filter: blur(var(--blur)) saturate(1.4);
+  backdrop-filter: blur(var(--blur)) saturate(1.4);
+  box-shadow:
+    inset 0 1px 0 var(--highlight),
+    0 0 0 1px var(--line-2);
+}
+@utility material-strong {
+  background: var(--surface-float-strong);
+  -webkit-backdrop-filter: blur(var(--blur)) saturate(1.4);
+  backdrop-filter: blur(var(--blur)) saturate(1.4);
+  box-shadow:
+    inset 0 1px 0 var(--highlight),
+    0 0 0 1px var(--line-2);
+}
+/* Continuous (squircle-like) corners where supported */
+@utility squircle {
+  corner-shape: squircle;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text-1);
+  font-family: var(--font-ui);
+  font-size: 14.5px;
+  font-weight: 420;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: 'ss01' on;
+  overflow: hidden;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--text-1);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-3) transparent;
+}
+
+/* --- Map chrome --------------------------------------------------------------- */
+.vq-map .maplibregl-ctrl-bottom-right,
+.vq-map .maplibregl-ctrl-bottom-left {
+  z-index: 5;
+}
+.vq-map .maplibregl-ctrl-attrib {
+  background: var(--surface-float) !important;
+  color: var(--text-3);
+  font-family: var(--font-ui);
+  font-size: 10.5px;
+  border-radius: 10px !important;
+  margin: 0 8px 8px 0 !important;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+.vq-map .maplibregl-ctrl-attrib a {
+  color: var(--text-2);
+}
+.vq-map .maplibregl-ctrl-attrib-button {
+  filter: var(--attrib-filter, none);
+}
+[data-theme='dark'] .vq-map {
+  --attrib-filter: invert(0.85);
+}
+.vq-map canvas {
+  outline: none;
+}
+
+/* Slow attention cue for critical zones — no constant flashing. */
+@keyframes vq-attention {
+  0% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(1.18);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.18);
+    opacity: 0;
+  }
+}
+.vq-attention {
+  animation: vq-attention 2.4s var(--ease-out) infinite;
+}
+@keyframes vq-flow-dash {
+  to {
+    stroke-dashoffset: -22;
+  }
+}
+.vq-flow-dash {
+  animation: vq-flow-dash 1.6s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .vq-attention,
+  .vq-flow-dash {
+    animation: none;
+  }
+}

@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.DS_Store
+.env
+.env.local
+*.log
+frontend/node_modules/.tmp/
+frontend/dist-demo*/

@@ -1,0 +1,160 @@
+/*
+ * VOQEA AI design tokens. Single source of truth for colour, radius,
+ * spacing, type and motion. Components read semantic tokens only.
+ */
+
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --bg: #080b0f;
+  --map-bg: #0b1016;
+  --surface-1: #10151b;
+  --surface-2: #151c24;
+  --surface-3: #1b232d;
+  --surface-interactive: #202a35;
+  --surface-float: rgb(16 21 27 / 0.78);
+  --surface-float-strong: rgb(16 21 27 / 0.9);
+  --scrim: rgb(4 6 9 / 0.56);
+
+  /* Text */
+  --text-1: #f3f6fa;
+  --text-2: #a0acba;
+  --text-3: #748394;
+  --text-on-accent: #04130f;
+
+  /* Accent + semantic */
+  --accent: #65dfbe;
+  --accent-hover: #83ebd0;
+  --accent-dark: #163d35;
+  --accent-soft: rgb(101 223 190 / 0.12);
+  --info: #72adff;
+  --info-soft: rgb(114 173 255 / 0.12);
+  --warning: #f3b860;
+  --warning-soft: rgb(243 184 96 / 0.13);
+  --critical: #ff666d;
+  --critical-soft: rgb(255 102 109 / 0.13);
+  --success: #65dfbe;
+  /* Simulated / synthetic data marker ("Simulyatsiya rejimi") */
+  --sim: #b9a6ff;
+  --sim-soft: rgb(185 166 255 / 0.12);
+
+  /* Lines */
+  --line-1: rgb(255 255 255 / 0.06);
+  --line-2: rgb(255 255 255 / 0.1);
+  --line-3: rgb(255 255 255 / 0.16);
+  --highlight: rgb(255 255 255 / 0.06);
+
+  /* Elevation (soft, physically plausible) */
+  /* Flat system: surfaces separate by hairlines and tone, never by drop shadows.
+     Tokens stay (as no-ops) so existing shadow-* usages keep compiling. */
+  --shadow-1: 0 0 #0000;
+  --shadow-2: 0 0 #0000;
+  --shadow-3: 0 0 #0000;
+
+  --blur: 22px;
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+
+  --bg: #f3f2ee;
+  --map-bg: #e9e8e3;
+  --surface-1: #fbfaf8;
+  --surface-2: #f2f1ed;
+  --surface-3: #e9e8e3;
+  --surface-interactive: #e1e0da;
+  --surface-float: rgb(251 250 248 / 0.82);
+  --surface-float-strong: rgb(251 250 248 / 0.94);
+  --scrim: rgb(30 33 37 / 0.28);
+
+  --text-1: #1b1f24;
+  --text-2: #4f5965;
+  --text-3: #7b8591;
+  --text-on-accent: #ffffff;
+
+  --accent: #138a6c;
+  --accent-hover: #0f7a5f;
+  --accent-dark: #d4ece4;
+  --accent-soft: rgb(19 138 108 / 0.1);
+  --info: #2f6fd0;
+  --info-soft: rgb(47 111 208 / 0.1);
+  --warning: #b9770e;
+  --warning-soft: rgb(185 119 14 / 0.11);
+  --critical: #d23c45;
+  --critical-soft: rgb(210 60 69 / 0.1);
+  --success: #138a6c;
+  --sim: #6b55d6;
+  --sim-soft: rgb(107 85 214 / 0.1);
+
+  --line-1: rgb(20 24 30 / 0.06);
+  --line-2: rgb(20 24 30 / 0.1);
+  --line-3: rgb(20 24 30 / 0.16);
+  --highlight: rgb(255 255 255 / 0.7);
+
+  --shadow-1: 0 0 #0000;
+  --shadow-2: 0 0 #0000;
+  --shadow-3: 0 0 #0000;
+}
+
+:root {
+  /* Radius scale */
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-2xl: 30px;
+  --radius-3xl: 36px;
+  --radius-pill: 999px;
+
+  /* Role radii */
+  --radius-panel: 28px;
+  --radius-card: 24px;
+  --radius-video: 22px;
+  --radius-modal: 30px;
+  --radius-button: 15px;
+  --radius-input: 16px;
+  --radius-search: 20px;
+  --radius-nav: 17px;
+
+  /* Spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Typography */
+  --font-ui: 'Onest Variable', 'Onest', ui-sans-serif, sans-serif;
+  --font-display: 'Sora Variable', 'Sora', 'Onest Variable', ui-sans-serif, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 150ms;
+  --dur-component: 260ms;
+  --dur-panel: 380ms;
+  --dur-workspace: 480ms;
+}
+
+/* Sora has no Cyrillic glyphs: Russian / Uzbek Cyrillic headings use Onest. */
+:lang(ru) {
+  --font-display: 'Onest Variable', 'Onest', ui-sans-serif, sans-serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-micro: 0ms;
+    --dur-component: 0ms;
+    --dur-panel: 0ms;
+    --dur-workspace: 0ms;
+  }
+}
