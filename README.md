@@ -3,6 +3,9 @@
 **Xavfni oldindan aniqlash va oldini olish platformasi.**
 Built by Fusion for the Jamoat Xavfsizligi 2026 Hackathon (Uzbekistan).
 
+**Live demo:** https://xray.86-106-181-114.sslip.io/ (pick a demo role on the
+login screen; no password needed).
+
 > **Simulyatsiya rejimi.** This MVP runs entirely on a deterministic, simulated
 > crowd-flow model of the Amir Temur xiyoboni area in Tashkent. Every number
 > on screen (occupancy, flows, forecasts, alerts, evaluation metrics) is
